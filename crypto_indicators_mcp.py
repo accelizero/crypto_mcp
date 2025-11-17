@@ -254,6 +254,9 @@ class CryptoDataProvider:
         # 标准化symbol
         symbol = self.normalize_symbol(symbol)
 
+        # 标准化时间周期(转为小写)
+        interval = interval.lower()
+
         # 验证时间周期
         if interval not in TIMEFRAME_MAPPING:
             logger.error(f"不支持的时间周期: {interval}")
